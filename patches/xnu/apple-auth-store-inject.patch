@@ -181,7 +181,7 @@ diff --git a/bsd/kern/kern_exec.c b/bsd/kern/kern_exec.c
 +				for (const char *cur = imgp->ip_endargv; cur < imgp->ip_strendp;) {
 +					size_t slen = strlen(cur);
 +					if (strncmp(cur, prefix, key_len) == 0 &&
-+					    strstr(cur + key_len, want_lib) != NULL) {
++					    strnstr(cur + key_len, want_lib, slen - key_len) != NULL) {
 +						already_present = true;
 +						break;
 +					}
