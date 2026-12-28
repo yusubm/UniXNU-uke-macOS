@@ -5,7 +5,7 @@ ad-hoc re-signed user application bundles (without overriding CS_PLATFORM_BINARY
 diff --git a/bsd/kern/kern_proc.c b/bsd/kern/kern_proc.c
 --- a/bsd/kern/kern_proc.c
 +++ b/bsd/kern/kern_proc.c
-@@ -3910,6 +3910,81 @@ csops_copy_token(void *start, size_t length, user_size_t usize, user_addr_t uadd
+@@ -3693,5 +3693,80 @@ csops_copy_token(void *start, size_t length, user_size_t usize, user_addr_t uadd
  	return copyout(start, uaddr, length);
  }
  
@@ -85,8 +85,7 @@ diff --git a/bsd/kern/kern_proc.c b/bsd/kern/kern_proc.c
 +}
 +
  static int
- csops_internal(
- 	pid_t pid,
+ csops_internal(pid_t pid, int ops, user_addr_t uaddr, user_size_t usersize, user_addr_t uaudittoken)
 @@ -3949,18 +4012,23 @@ csops_internal(
  		}
  
