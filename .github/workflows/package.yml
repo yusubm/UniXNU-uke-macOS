@@ -51,14 +51,13 @@ jobs:
           path: device
           submodules: recursive
 
-      # The driver. Pinned: profiles/os/macos-27.3-uke (the profile [board] os_profile names) exists in
-      # this fork only; upstream UniXNU/UniXNU carries macos-27.3-26C5035r and no uke profile. The commit
-      # is the fork's macos tip of 2026-11-11.
+      # The driver. Use the same current macos branch as the build-kernel workflows: the device
+      # configuration now targets the native 16 KiB tree, and the old 2026-11-11 pin predates it.
       - name: Check out UniXNU
         uses: actions/checkout@v4
         with:
           repository: TongHuaQWQ/UniXNU
-          ref: 1b9e53a2e38b80a716c920d438b28b8d55bfe2cc
+          ref: macos
           path: UniXNU
           submodules: recursive
 
@@ -70,7 +69,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Allenwdk/UniXNU-sm7675-common
-          ref: 98618c197e789acfd7ac6755ad23bf7e04881780
+          ref: e5c8d35c32381613e72d37b5dfdc3d65c923b39e
           path: UniXNU-sm7675-common
 
       # The device firmware: board.toml [firmware] names Platforms/Xiaomi/ukePkg/uke.dsc and
@@ -78,7 +77,8 @@ jobs:
       - name: Check out the device firmware
         uses: actions/checkout@v4
         with:
-          repository: Allenwdk/uefi-uke
+          repository: TongHuaQWQ/uefi-uke
+          ref: uke
           path: uefi-uke
           submodules: recursive
 
